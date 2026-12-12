@@ -533,6 +533,12 @@ If you need help, please include your **firmware version** (shown at the top of 
 
 Waypoint uses data from National Rail / Rail Delivery Group, Transport for London, BusTimes, adsb.lol (with adsb.fi as a fallback), OpenWeatherMap, AeroDataBox and public satellite orbital data. Each is credited on the display when Waypoint starts, and each is subject to its own licence and terms.
 
-<video src="https://github.com/user-attachments/assets/68b31c33-4a73-4b8a-9041-37643a6ddedb" width="1080" controls></video>
-<video src="https://github.com/user-attachments/assets/56fcefb6-40df-44b3-b35a-c7f0f2518c48" width="1080" controls></video>
-<video src="https://github.com/user-attachments/assets/920f7a9e-de8d-4567-ae98-e5d02b140d80" width="1080" controls></video>
+---
+
+## Demo Videos
+
+https://github.com/user-attachments/assets/1d301254-773e-42e3-9849-0cb9dde76372
+
+https://github.com/user-attachments/assets/96962091-aa2f-4cd8-a817-383761def80c
+
+https://github.com/user-attachments/assets/e21b9f4e-ea8a-4531-8772-b132246d757a
