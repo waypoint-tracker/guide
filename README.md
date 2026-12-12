@@ -186,24 +186,46 @@ Tap **Apply Everything to Board**. Your first departures will appear on the disp
 
 ## 6. Getting your API keys
 
-Each key below is free, and each has its own short set of steps. Only the **Rail** key is needed for a standard setup; the rest are optional extras.
+Every key below is free. Only the **Rail Data Marketplace key** is needed for a standard setup, and only if you want train times. The rest are optional extras.
 
-**Where to paste a key:** open your Waypoint page, go to **⚙ Settings**, find the **API Keys** box, paste the key into the matching field and tap **💾 Save API Keys**. Reboot afterwards (**🖥 System → ⟳ Reboot**) so the new key is picked up. You can also paste keys straight into step 3 of the Setup Wizard.
+**Where to paste a key:** open your Waypoint page, go to **⚙ Settings**, find the **API Keys** box, paste the key into the matching field and tap **💾 Save API Keys**. Then reboot (**🖥 System → ⟳ Reboot**) so the new key is picked up. You can also paste keys straight into step 3 of the Setup Wizard.
+
+> **Tip:** keep each key in a note on your phone or computer as you go, so you can paste them all in one go.
+
+**Jump to:** [Rail](#rail-data-marketplace-key-train-times) · [Weather](#openweathermap-key-weather) · [TfL](#tfl-key-tube-and-bus) · [RapidAPI](#rapidapi-key-airport-mode-and-flight-watch)
 
 ---
 
-### Rail Data Marketplace key (train times)
+## Rail Data Marketplace key (train times)
 
-**Required if you want train departures.** Takes about five minutes.
+**Required if you want train departures.** Approval is usually the same working day, but can take **up to 3 working days**, so it's worth starting this first.
 
-1. Go to [raildata.org.uk](https://raildata.org.uk) and **sign up** for a free account.
-2. Open the **Data Product Catalogue**.
-3. Search for **LDBWS**.
-4. Choose **Live Departure Board (Public)** (also listed as *Live Departure Board 1.1*) and **subscribe**.
-5. Accept the licence.
-6. Open **My Subscriptions** and select your new subscription.
-7. Go to the **Specification** tab and copy the **Consumer key**. Copy the *key*, not the *secret*.
-8. In Waypoint, set **National Rail Feed** to **Rail Delivery Group feeds (recommended)**, paste the key into **Rail Data Marketplace API Key** and save.
+### Part A: Create your account
+
+1. Go to [raildata.org.uk/registerPartner](https://raildata.org.uk/registerPartner).
+2. Under *Account Information*, set the organisation type to **"Individual not affiliated with a company"**.
+<img width="776" height="299" alt="image" src="https://github.com/user-attachments/assets/e9730a7c-b761-4169-8362-7fdb0a40cff2" />
+
+3. Fill in the remaining fields and click **Register**.
+4. Wait for the confirmation email, then for the **"Welcome to Rail Data Marketplace"** email. Follow its link to set your password.
+<img width="586" height="680" alt="image" src="https://github.com/user-attachments/assets/faf524b2-ef5e-4efa-b03a-a6b9131c836e" />
+
+5. Log in and set up multi-factor authentication (MFA) when asked. Accept the Terms of Use and Privacy Policy.
+Refer to the MFA setup guide [here](https://raildata.org.uk/helpAndInformation/guides/how-to-set-up-mfa).
+
+### Part B: Subscribe to the Live Departure Board
+
+6. Go to the [Live Departure Board product page](https://raildata.org.uk/dataProduct/P-d81d6eaf-8060-4467-a339-1c833e50cbbe/overview).
+7. Make sure **version 1.1** is selected, then click **Subscribe**.
+<img width="1034" height="822" alt="image" src="https://github.com/user-attachments/assets/120ff23b-b7a8-4d30-b53d-660481271ce4" />
+
+8. Check the charging model says **Free**. Tick **"I have read and accept the licence terms and conditions"** and click **Subscribe for free**.
+9. On the confirmation screen, click **View subscriptions**, then click **Live Departure Board** in the list.
+10. Open the **Specification** tab and scroll down to **API access credentials**.
+11. Copy the **Consumer key**. **Not the Consumer secret.**
+<img width="1034" height="1034" alt="image" src="https://github.com/user-attachments/assets/271f874d-8f75-4687-9a17-582e25dc4b3d" />
+
+12. In Waypoint, set **National Rail Feed** to **Rail Delivery Group feeds (recommended)**, paste the key into **Rail Data Marketplace API Key** and save.
 
 Until Waypoint has a Rail key, a unit set to show trains stays on its setup screen. Once the key is saved, it restarts by itself.
 
@@ -211,51 +233,97 @@ Until Waypoint has a Rail key, a unit set to show trains stays on its setup scre
 
 ---
 
-### OpenWeatherMap key (weather)
+## OpenWeatherMap key (weather)
 
 **Optional.** Only needed if you switch on the weather display.
 
-1. Go to [openweathermap.org](https://home.openweathermap.org/users/sign_up) and **sign up** for a free account.
-2. Open the confirmation email and **confirm your address**.
-3. Sign in and open the **API keys** tab.
-4. Copy the **default key** (a 32-character string of letters and numbers).
-5. In Waypoint, paste it into **OpenWeatherMap API Key** and save.
+1. Go to [openweathermap.org/users/sign_up](https://home.openweathermap.org/users/sign_up).
+2. Fill in your details and click **Create Account**.
+3. When asked *"How and where will you use our API?"*, answer **Personal** and **Other**.
 
-The free "Current Weather" tier is plenty. **New keys can take up to a couple of hours to start working.** If Waypoint reports an invalid key straight after you sign up, wait a while and try again.
+<img width="609" height="401" alt="image" src="https://github.com/user-attachments/assets/e6bfc8d7-465f-41c9-a3e2-59a0435a13c8" />
 
----
+4. Open the **account confirmation email** (check your spam folder) and click the verification link.
+5. Sign in and choose **My API keys** under the drop-down menu on your username.
 
-### TfL key (Tube and bus)
+<img width="1406" height="630" alt="image" src="https://github.com/user-attachments/assets/4ce023c4-9a4a-4967-8442-e0d0c6e0bbac" />
 
-**Optional, but recommended.** The Tube and bus services work without a key, but a key makes it less likely that lookups are slowed or refused when TfL is busy.
+6. Your **default key** has already been created. Copy it (a 32-character string of letters and numbers).
 
-1. Go to the [TfL API portal](https://api-portal.tfl.gov.uk/signup) and **sign up** for a free account.
-2. Open **Products**.
-3. Choose **500 Requests per min**.
-4. Enter a name for the subscription (anything you like, for example "Waypoint") and tap **Subscribe**.
-5. Open your **Profile** and tap **Show key** to reveal your key (32 characters).
-6. In Waypoint, paste it into **TfL API Key** and save.
+<img width="1396" height="449" alt="image" src="https://github.com/user-attachments/assets/52e87825-2908-4edb-b6fa-df675ae6d3a7" />
+
+7. In Waypoint, paste it into **OpenWeatherMap API Key** and save.
+
+> **Note:** new keys can take a while to activate. If Waypoint reports an invalid key straight after you sign up, wait a while and try again. The free "Current Weather" tier is plenty.
 
 ---
 
-### RapidAPI key (Airport mode and Flight Watch)
+## TfL key (Tube and bus)
 
-**Needed for full Flight Watch and Airport mode functionality.** One key covers both features and they share the same free-plan quota.
+**Optional, but recommended.** Tube and bus work without a key, but a key makes it less likely that lookups are slowed or refused when TfL is busy (anonymous access is limited to 50 requests per minute).
+
+1. Go to the [TfL API portal sign-up](https://api-portal.tfl.gov.uk/signup) and create an account.
+2. Click the link in the **"Please confirm your new Transport for London API account"** email, then sign in.
+3. Click **Products** at the top of the screen.
+
+<img width="1272" height="94" alt="image" src="https://github.com/user-attachments/assets/a1a68593-49fa-462b-b7ac-d188d636a739" />
+
+4. Choose **500 Requests per min**.
+
+<img width="1287" height="590" alt="image" src="https://github.com/user-attachments/assets/208e4418-d81d-4f7c-b18d-b8fe34d110d9" />
+
+5. Enter any name for the subscription (for example *Waypoint*) and click **Subscribe**.
+
+<img width="1314" height="620" alt="image" src="https://github.com/user-attachments/assets/35fa6949-052b-4699-9493-14615e1c5d8d" />
+
+6. Open your **Profile**, find your subscription and click **Show** next to the **Primary key**. Copy it (32 characters).
+
+<img width="1314" height="719" alt="image" src="https://github.com/user-attachments/assets/f8533b41-bd45-499b-9637-688fe73d67ed" />
+
+7. In Waypoint, paste it into **TfL API Key** and save.
+
+---
+
+## RapidAPI key (Airport mode and Flight Watch)
+
+**Needed for full Flight Watch and Airport mode functionality.** One key covers both and they share the same free-plan quota.
 
 - **Airport mode** shows live departures or arrivals for an airport. It can't show any flights without this key.
-- **Flight Watch** tracks one particular flight. Without a key it can only use the plane's live position (or details you enter yourself). With a key, Waypoint fetches the scheduled times automatically when you enter a flight number.
+- **Flight Watch** tracks one particular flight. Without a key it can only use the plane's live position (or details you enter yourself). With a key, Waypoint fetches the scheduled times automatically.
 
-1. Go to [rapidapi.com](https://rapidapi.com) and **sign up** or sign in.
-2. Search for **AeroDataBox** and open its API page.
-3. Open the **Pricing** tab and subscribe to the free **Basic** plan.
-4. Open any endpoint on the API page and copy the **X-RapidAPI-Key** value from the sample code snippet.
-5. In Waypoint, paste it into the RapidAPI key field and save.
+### Steps
 
-The free plan has a small quota, but it's plenty for occasional Flight Watch lookups. Each Airport mode refresh uses one request from that quota, which is why the board only updates every 60 minutes or more, and why its data may not be completely up to the minute.
+1. Go to [rapidapi.com](https://rapidapi.com/) and sign up or sign in.
+2. Search for **AeroDataBox** and open its API page. Select the **Subscribe to run** button.
+
+<img width="1686" height="1012" alt="image" src="https://github.com/user-attachments/assets/8a6eba38-cd53-4d57-8218-33e0f7f39e09" />
+
+3. Subscribe to the free **Basic** plan.
+
+<img width="1711" height="1036" alt="image" src="https://github.com/user-attachments/assets/113bf0a0-8bd8-437d-a783-c8f01911f9bc" />
+<img width="1333" height="1036" alt="image" src="https://github.com/user-attachments/assets/6c0aab16-7e36-41f8-ad22-9e7e1a3ab9ed" />
+
+4. Under your username, select the **User Settings** dropdown, then the **Applications** side tab, and then select the application.
+
+<img width="1689" height="530" alt="image" src="https://github.com/user-attachments/assets/f412eb6c-4482-4118-a2ae-5cbfe41a8287" />
+
+5. Inside the application there should be the **Application Key** listed for **RAPIDAPI**. Select the **Show** and **Copy** button to copy your API key.
+
+<img width="1689" height="548" alt="image" src="https://github.com/user-attachments/assets/3aab1662-3f23-4d75-889e-7f0555c68638" />
+
+6. In Waypoint, paste it into the **RapidAPI key** field and save.
+
+> **About the quota:** the free plan is small, but plenty for occasional Flight Watch lookups. Each Airport mode refresh uses one request, which is why the board only updates every 60 minutes or more, and why its data may not be completely up to the minute.
 
 <p>
 <img height="220" alt="Flight tracking 1" src="https://github.com/user-attachments/assets/1a4c01e5-c671-4458-a51e-af2d10e0454d" /> <img height="220" alt="Flight tracking 2" src="https://github.com/user-attachments/assets/31686791-dcbd-483f-ae20-9b9dcea47445" />
 </p>
+
+---
+
+## Last step: reboot
+
+After saving any key, go to **🖥 System → ⟳ Reboot** so Waypoint picks it up. If something doesn't work, see [Troubleshooting](#11-troubleshooting).
 
 ---
 
